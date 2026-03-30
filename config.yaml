@@ -1,0 +1,42 @@
+provider: openrouter
+model: deepseek/deepseek-chat
+api_key: YOUR_API_KEY
+
+workspace_dir: workspace
+max_retries: 3
+parallel_agents: true
+log_level: INFO
+
+providers:
+  gemini:
+    model: gemini-1.5-pro
+    api_key: YOUR_GEMINI_KEY
+  openrouter:
+    model: deepseek/deepseek-chat
+    api_key: YOUR_OPENROUTER_KEY
+    base_url: https://openrouter.ai/api/v1
+  nim:
+    model: meta/llama3-70b-instruct
+    api_key: YOUR_NIM_KEY
+    base_url: https://integrate.api.nvidia.com/v1
+  groq:
+    model: llama3-70b-8192
+    api_key: YOUR_GROQ_KEY
+    base_url: https://api.groq.com/openai/v1
+  together:
+    model: meta-llama/Llama-3-70b-chat-hf
+    api_key: YOUR_TOGETHER_KEY
+    base_url: https://api.together.xyz/v1
+
+security:
+  allowed_commands:
+    - pip
+    - npm
+    - pytest
+    - docker
+    - git
+    - python
+    - node
+    - npx
+    - yarn
+  max_command_timeout: 120
